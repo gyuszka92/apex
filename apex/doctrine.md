@@ -1,0 +1,54 @@
+# APEX doctrine — engines, risk, and when Fable earns its credits
+
+## Engines
+
+| Engine | Billed to | Use for |
+|---|---|---|
+| **Crew (MiniMax M3)** | OpenRouter (pay-per-token) | Token-heavy, judgment-light: codebase/doc scouting (1M context), research fan-out, first drafts, executing tight plans, knowledge compounding |
+| **Cockpit (Sonnet/Opus)** | Claude sub | The interactive session: framing, routing, digesting, moderate-stakes implementation |
+| **Race engineer (Fable 5)** | Metered credits | Judgment only: plan audits, CHECK verdicts on complex diffs, debugging escalation, pit stops |
+
+**Fable reads much, writes little.** It consumes context and emits verdicts, plans, diagnoses — never bulk output.
+
+## Risk score (0–100)
+
+Score each 0–25, sum:
+1. **Reversibility** — how expensive to undo? (typo=0 … schema/public API/security=25)
+2. **Blast radius** — how much depends on this? (isolated file=0 … core module, customer-facing=25)
+3. **Verifiability gap** — can tests prove it right? (fully testable=0 … only judgment can tell=25)
+4. **Familiarity gap** — how well does the knowledge base cover this ground? (well-trodden=0 … new domain=25)
+
+## Thresholds (config-driven, defaults shown)
+
+| Risk | PLAN stage | CHECK stage |
+|---|---|---|
+| < 30 | Skipped — build from the brief | Tests/lint only |
+| 30–59 | Cockpit writes plan, no audit | Fresh subagent review (sub-billed) |
+| ≥ 60 | Cockpit writes plan, **Fable audits** | **Fable verdict** on the full diff |
+
+## The Fable rubric
+
+Spend Fable only when ALL four lean yes:
+1. **Expensive to reverse** — architecture, data model, public API, security, customer-visible.
+2. **Cheap verification impossible** — no test can tell you it's wrong; only judgment can.
+3. **Judgment-dense, token-light** — "read a lot, decide, write a page."
+4. **User can't review it himself** — Fable as reviewer is insurance exactly where Gyula is uninsured.
+
+Never spend Fable on: retrieval, summarization, boilerplate, drafts, mechanical refactors, test generation, anything a linter or test suite catches, anything M3 gets right 9/10 times with cheap rework.
+
+**Standing Fable jobs:** plan-audit, check, debug (escalate only after the cockpit has killed two hypotheses), pitstop. Everything else must justify itself against the rubric.
+
+**Always log Fable calls** immediately after use, tagging the outcome honestly:
+- `decisive` — the call changed what happened (found a real gap, redirected the approach)
+- `confirming` — agreed with what we'd have done anyway
+- `wasted` — added nothing
+
+```bash
+python ~/.claude/apex/scripts/apex.py fable --job <job> --outcome <tag> --note "<what it found>"
+```
+
+This ledger is how Gyula learns which Fable calls are worth paying for. Never skip it, never flatter it.
+
+## Digest rule — nothing raw crosses the cockpit glass
+
+Gyula never reviews a raw plan, diff, scout report, or verdict. Every artifact shown to him is a digest of at most `digest_max_lines` (default 15) with explicit decision points as AskUserQuestion options. He can always ask to expand — expansion requests are telemetry (they mean the digest failed).

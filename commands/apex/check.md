@@ -1,0 +1,32 @@
+---
+description: CHECK stage — goal-backward verdict on the work, then debrief and close the lap
+allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, Agent, AskUserQuestion]
+---
+
+<objective>
+Answer goal-backward: is the brief's promised outcome actually true? Produce VERDICT.md, close the lap, print the lap card. This stage is Gyula's review prosthetic — he reads the verdict, never the raw work.
+</objective>
+
+<process>
+
+1. `python "$HOME/.claude/apex/scripts/apex.py" status` — lap dir, risk, thresholds. Read `BRIEF.md`, `PLAN.md` (if any), and the route file's Check section. Diff = `git diff <git_base from lap.json>..HEAD` for code routes; the deliverable file for content.
+
+2. **Pre-filter (free):** run tests/lint/build for code routes. Failures here get fixed before any AI review burns tokens on them (`apex.py rework` + back to build if substantial).
+
+3. **Verdict, by risk:**
+   - **< 30:** pre-filter results ARE the verdict.
+   - **30–59:** spawn a fresh general-purpose subagent (inherit model) with brief + must-haves + diff.
+   - **≥ `fable_check_threshold`:** spawn Fable (Agent, model: fable, synchronous) with brief + must-haves + diff: "Goal-backward review. For each must-have: is it actually true in this code/deliverable — not marked done, TRUE? Then: defects a test suite can't catch (design, security, edge cases, wrong assumptions). Verdict PASS / CONCERNS / FAIL, findings with file:line and what-to-do, ≤ 1 page." Log it: `apex.py fable --job check --outcome <decisive|confirming|wasted> --note "..."` (decisive = it found something that forced a change).
+
+4. Write `<lap_dir>/VERDICT.md` (verdict, findings, pre-filter results). Digest ≤ 15 lines. If CONCERNS/FAIL → AskUserQuestion: Fix now (→ `apex.py rework`, fix inline or re-run build, then re-check the affected must-haves) / Accept and note / Abandon lap.
+
+5. **Debrief (on PASS or accept):**
+   - Compound learnings into `.apex/knowledge/<subsystem>.md`: decisions made, patterns established, pitfalls hit, what the verdict caught. Terse, current-state prose — this is what makes lap 10 smarter than lap 1. Dispatch to an M3 worker (same env pattern as build, `--allowedTools "Read,Glob,Grep,Write"` scoped to `.apex/knowledge/`) when configured; do it inline otherwise.
+   - `python "$HOME/.claude/apex/scripts/apex.py" stage --name check`
+   - `python "$HOME/.claude/apex/scripts/apex.py" lap-end --outcome shipped` (or `abandoned`)
+
+6. **Show the lap card** from lap-end's output, played straight: this lap's minutes/reworks/Fable calls vs. route history median and best. If `personal_best` is true, say so — that's the number Gyula races against.
+
+</process>
+
+End with the Next Up block → `/apex:frame` for the next lap. If status showed ≥ 5 unprocessed flags, add: `/apex:pitstop` — flags are piling up.

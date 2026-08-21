@@ -1,0 +1,22 @@
+---
+description: The router — where am I, what do I run next
+allowed-tools: [Read, Bash, Glob]
+---
+
+<objective>
+Tell Gyula exactly where he is and what to run, so the process never has to live in his head.
+</objective>
+
+<process>
+
+1. `python "$HOME/.claude/apex/scripts/apex.py" status`
+
+2. **No active lap:** show unprocessed flag count and last lap outcome if any. Next Up → `/apex:frame <description>`; if flags ≥ 5, lead with `/apex:pitstop` instead.
+
+3. **Active lap:** read its `lap.json` and route file. The route file's `Stages:` line minus `stages` already done in lap.json = what's next (respecting the brief's route plan — e.g. plan skipped for risk < 30). Show a one-line status: lap title, route, risk, stages done → stage next.
+
+4. If the state looks inconsistent (stage marked done but its artifact missing), say what's missing and recommend re-running that stage — never silently repair.
+
+</process>
+
+End with the standard Next Up block: the exact `/apex:<stage>` command, one line on what it does for this lap, and `/clear` advice when the next stage benefits from a fresh session (build, check).

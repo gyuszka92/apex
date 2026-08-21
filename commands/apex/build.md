@@ -1,0 +1,36 @@
+---
+description: BUILD stage — execute the plan (crew if tight, cockpit if it needs judgment)
+allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion]
+---
+
+<objective>
+Execute `PLAN.md` (or the brief directly, for risk < 30 laps) with atomic commits. Route to the cheapest engine the spec allows.
+</objective>
+
+<process>
+
+1. `python "$HOME/.claude/apex/scripts/apex.py" status` — lap dir, route, m3_configured. Read `PLAN.md` if it exists, else `BRIEF.md`. Read the route file's Build section for the default executor.
+
+2. Choose executor: the plan's `Executor:` marker, overridden by the route default when absent. Crew requires: tight plan + m3_configured + git repo (so damage is revertible).
+
+3. **Crew execution** — dispatch headless M3 in the project directory:
+   ```bash
+   G() { python "$HOME/.claude/apex/scripts/apex.py" config --get "$1" | tr -d '"'; }
+   ANTHROPIC_BASE_URL="$(G minimax_base_url)" ANTHROPIC_AUTH_TOKEN="$(G minimax_key)" \
+   ANTHROPIC_API_KEY="" \
+   ANTHROPIC_MODEL="$(G minimax_model)" ANTHROPIC_SMALL_FAST_MODEL="$(G minimax_model)" \
+   claude -p "$(cat "<lap_dir>/build-prompt.md")" --permission-mode acceptEdits \
+     --allowedTools "Read,Glob,Grep,Edit,Write,Bash" > "<lap_dir>/build-log.txt"
+   ```
+   `build-prompt.md` = PLAN.md + preamble: "Execute this plan exactly. One atomic git commit per Changes item, message = the item title. Run the Verification section before finishing and report results. Deviate only when the plan is factually wrong about the code — record any deviation at the end of your output."
+   After the worker returns: run the plan's Verification commands yourself in the cockpit. Failures → fix inline here (small) or `apex.py rework` and re-dispatch with the failure appended (large).
+
+4. **Cockpit execution** — implement the plan yourself: atomic commit per Changes item, deviations allowed when the plan is wrong about reality (note them), run Verification at the end.
+
+5. Report: Must-Haves status (✓/✗ each), commits made, deviations. Failures you couldn't fix stay visible — never round up to done.
+
+6. `python "$HOME/.claude/apex/scripts/apex.py" stage --name build`
+
+</process>
+
+End with the Next Up block → `/apex:check`, fresh session recommended (`/clear` first) so the verdict starts unbiased by build context.
