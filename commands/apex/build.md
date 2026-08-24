@@ -23,7 +23,8 @@ Execute `PLAN.md` (or the brief directly, for risk < 30 laps) with atomic commit
      --allowedTools "Read,Glob,Grep,Edit,Write,Bash" > "<lap_dir>/build-log.txt"
    ```
    `build-prompt.md` = PLAN.md + preamble: "Execute this plan exactly. One atomic git commit per Changes item, message = the item title. Run the Verification section before finishing and report results. Deviate only when the plan is factually wrong about the code — record any deviation at the end of your output."
-   After the worker returns: run the plan's Verification commands yourself in the cockpit. Failures → fix inline here (small) or `apex.py rework` and re-dispatch with the failure appended (large).
+   **Never trust exit 0.** The worker ran only if `build-log.txt` is non-empty AND `git log` shows new commits past the lap's `git_base`. Empty log or no commits = failed dispatch: one retry with the symptom appended to the prompt, then take over in the cockpit (step 4) plus `apex.py flag --text "M3 build dispatch failed: <symptom>"`.
+   After a verified worker run: run the plan's Verification commands yourself in the cockpit. Failures → fix inline here (small) or `apex.py rework` and re-dispatch with the failure appended (large).
 
 4. **Cockpit execution** — implement the plan yourself: atomic commit per Changes item, deviations allowed when the plan is wrong about reality (note them), run Verification at the end.
 

@@ -19,4 +19,4 @@ Tell Gyula exactly where he is and what to run, so the process never has to live
 
 </process>
 
-End with the standard Next Up block: the exact `/apex:<stage>` command, one line on what it does for this lap, and `/clear` advice when the next stage benefits from a fresh session (build, check).
+End with the standard Next Up block: the exact `/apex:<stage>` command, one line on what it does for this lap, and an **explicit session line — either "stay in this session" or "`/clear` first" — never silent.** (Fresh sessions before build and check; everything else stays.)

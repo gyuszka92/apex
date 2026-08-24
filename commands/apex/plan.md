@@ -22,14 +22,15 @@ Produce `<lap_dir>/PLAN.md` — an executable prompt tight enough that the execu
    ```
    Specificity test: could a competent executor with no other context start immediately? If not, tighten. Note at the top whether the plan is tight enough for the crew to execute (`Executor: crew` or `Executor: cockpit`) — a tight plan saves Claude quota.
 
-3. **If risk ≥ `fable_audit_threshold`**: spawn a Fable audit — Agent (general-purpose, model: fable, synchronous) with BRIEF + SCOUT + PLAN and this charge: "Audit this plan goal-backward. Find: must-haves the changes can't deliver, wrong assumptions about the codebase/approach, a materially cheaper path. Verdict + top findings only, ≤ 1 page. Do not rewrite the plan."
+3. **If risk ≥ `fable_audit_threshold`**: spawn the gate — Agent (subagent_type: **apex-fable-gate**) with BRIEF + SCOUT + PLAN and this charge: "Audit this plan goal-backward. Find: must-haves the changes can't deliver, wrong assumptions about the codebase/approach, a materially cheaper path. Verdict + top findings only, ≤ 1 page. Do not rewrite the plan."
+   - **Identity check:** the gate's first line must read `MODEL: claude-fable-5`. Anything else (or no identity line) = the audit did NOT run. Say so loudly and ask: retry the gate / proceed with an explicitly sub-billed audit (does not count as a Fable gate) / proceed unaudited. Never continue silently.
    - Apply findings that are clearly right; carry disputed ones into the digest.
-   - Log honestly: `apex.py fable --job plan-audit --outcome <decisive|confirming|wasted> --note "<what it found>"` (decisive = the plan changed because of it).
+   - Only after a confirmed Fable run, log honestly: `apex.py fable --job plan-audit --outcome <decisive|confirming|wasted> --note "<what it found>"` (decisive = the plan changed because of it).
 
-4. Digest to ≤ 15 lines: what gets built (per Changes item, one line each), executor choice, audit verdict if any. AskUserQuestion: Approve / Adjust. Expansion request → show full plan + `apex.py flag --text "digest expanded: plan"`.
+4. **Render the digest as visible text in your message, then ask.** An approval question must never reference an artifact the user hasn't just been shown — "approve the plan" with no digest above it is a workflow violation. Digest ≤ 15 lines: what gets built (per Changes item, one line each), executor choice, audit verdict if any, and the plan file's path so he can open the full version. Then AskUserQuestion: Approve / Adjust. Expansion request → show full plan + `apex.py flag --text "digest expanded: plan"`.
 
 5. On approval: `python "$HOME/.claude/apex/scripts/apex.py" stage --name plan`
 
 </process>
 
-End with the Next Up block → `/apex:build`. Recommend starting build in a fresh session (`/clear` first) when this conversation is already heavy — the plan file carries everything forward.
+End with the Next Up block → `/apex:build`, session line always explicit: `/clear` first — PLAN.md carries everything forward.

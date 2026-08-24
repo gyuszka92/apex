@@ -36,16 +36,17 @@ Open a new lap: capture intent, choose route and risk, write BRIEF.md, hand off 
 
 </process>
 
-End with the Next Up block:
+**After approval, don't stop — auto-advance.** Announce "Brief locked — advancing to <stage>" and continue directly into the next stage per the route plan: read and follow `~/.claude/commands/apex/<stage>.md` in this same session. Stages only stop at decision points, and an approved brief has none left.
+
+Session boundaries: frame → scout → plan run in this session. If the route plan's next stage is **build** (risk < 30 skips plan), stop instead and end with the Next Up block:
 
 ```
 ---
 ## ▶ Next Up
-`/apex:<next stage per route plan>` — <one-line what it does for THIS lap>
+`/apex:build` — <one line, what it builds for THIS lap>
+<sub>`/clear` first — BRIEF.md carries everything forward</sub>
 ---
 **Also available:**
 - `/apex:flag <note>` — log workflow friction, zero discussion
 ---
 ```
-
-If risk < 30 the plan stage is skipped — Next Up goes straight to `/apex:build`.

@@ -20,13 +20,13 @@ Dispatch cheap context-gathering to the M3 crew; produce `<lap_dir>/SCOUT.md`; d
    ANTHROPIC_API_KEY="" \
    ANTHROPIC_MODEL="$(G minimax_model)" ANTHROPIC_SMALL_FAST_MODEL="$(G minimax_model)" \
    claude -p "$(cat "<lap_dir>/scout-prompt.md")" \
-     --allowedTools "Read,Glob,Grep" > "<lap_dir>/SCOUT.md"
+     --allowedTools "Read,Glob,Grep" > "<lap_dir>/SCOUT.tmp"
    ```
-   If the call errors, fall back to step 4 and flag: `apex.py flag --text "M3 scout dispatch failed: <error>"`.
+   **Never trust exit 0.** The dispatch succeeded only when `SCOUT.tmp` exists, is non-empty, and is on-topic (real file paths for code routes) — verify all three, then rename it to `SCOUT.md`. The final artifact name is the success marker; nothing downstream reads a `.tmp`. Empty, missing, or garbage output → one retry with a sharpened prompt; second failure → step 4 fallback plus `apex.py flag --text "M3 scout dispatch failed twice: <symptom>"`.
 
-4. **If M3 is not configured**: run the same prompt via an Explore subagent (search breadth: medium), save its report as `SCOUT.md`, and log `apex.py flag --text "scout ran on Claude sub (no M3 key)"`.
+4. **If M3 is not configured or dispatch failed twice**: run the same prompt via an Explore subagent (search breadth: medium), save its report as `SCOUT.md`, and log `apex.py flag --text "scout ran on Claude sub: <reason>"`.
 
-5. Sanity-check SCOUT.md (non-empty, on-topic, real file paths for code routes). Garbage → one retry with a sharpened prompt, then fall back to step 4.
+5. (Output verification happens in step 3 — a `SCOUT.md` that exists is by definition verified.)
 
 6. Digest to ≤ 10 lines: what was found, the recommendation if any, anything surprising. No decision needed unless scout surfaced a conflict — then AskUserQuestion with the options.
 
@@ -34,4 +34,4 @@ Dispatch cheap context-gathering to the M3 crew; produce `<lap_dir>/SCOUT.md`; d
 
 </process>
 
-End with the Next Up block → `/apex:plan` (or `/apex:build` if the route plan skips planning).
+**Auto-advance:** if step 6 required no decision (the common case), announce "Nothing to decide — advancing to plan" and continue directly: read and follow `~/.claude/commands/apex/plan.md` in this session. If a decision was needed, resolve it, then advance the same way. Scout stops only when the route plan's next stage is **build** — then end with the Next Up block → `/apex:build`, session line: `/clear` first — BRIEF.md and SCOUT.md carry everything forward.

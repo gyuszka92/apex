@@ -16,7 +16,8 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
 3. **Verdict, by risk:**
    - **< 30:** pre-filter results ARE the verdict.
    - **30–59:** spawn a fresh general-purpose subagent (inherit model) with brief + must-haves + diff.
-   - **≥ `fable_check_threshold`:** spawn Fable (Agent, model: fable, synchronous) with brief + must-haves + diff: "Goal-backward review. For each must-have: is it actually true in this code/deliverable — not marked done, TRUE? Then: defects a test suite can't catch (design, security, edge cases, wrong assumptions). Verdict PASS / CONCERNS / FAIL, findings with file:line and what-to-do, ≤ 1 page." Log it: `apex.py fable --job check --outcome <decisive|confirming|wasted> --note "..."` (decisive = it found something that forced a change).
+   - **≥ `fable_check_threshold`:** spawn the gate — Agent (subagent_type: **apex-fable-gate**) with brief + must-haves + diff: "Goal-backward review. For each must-have: is it actually true in this code/deliverable — not marked done, TRUE? Then: defects a test suite can't catch (design, security, edge cases, wrong assumptions). Verdict PASS / CONCERNS / FAIL, findings with file:line and what-to-do, ≤ 1 page."
+     **Identity check:** first line must read `MODEL: claude-fable-5` — anything else means the gate did NOT run: say so loudly, offer retry / explicit sub-billed review (not a Fable gate) / proceed unreviewed. Never continue silently. Only after a confirmed run, log: `apex.py fable --job check --outcome <decisive|confirming|wasted> --note "..."` (decisive = it found something that forced a change).
 
 4. Write `<lap_dir>/VERDICT.md` (verdict, findings, pre-filter results). Digest ≤ 15 lines. If CONCERNS/FAIL → AskUserQuestion: Fix now (→ `apex.py rework`, fix inline or re-run build, then re-check the affected must-haves) / Accept and note / Abandon lap.
 
@@ -29,4 +30,4 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
 
 </process>
 
-End with the Next Up block → `/apex:frame` for the next lap. If status showed ≥ 5 unprocessed flags, add: `/apex:pitstop` — flags are piling up.
+End with the Next Up block → `/apex:frame` for the next lap, session line explicit: fresh session in the target project's folder. If status showed ≥ 5 unprocessed flags, add: `/apex:pitstop` — flags are piling up.
