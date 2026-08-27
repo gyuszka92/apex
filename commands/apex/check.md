@@ -19,14 +19,21 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
    - **≥ `fable_check_threshold`:** spawn the gate — Agent (subagent_type: **apex-fable-gate**) with brief + must-haves + diff: "Goal-backward review. For each must-have: is it actually true in this code/deliverable — not marked done, TRUE? Then: defects a test suite can't catch (design, security, edge cases, wrong assumptions). Verdict PASS / CONCERNS / FAIL, findings with file:line and what-to-do, ≤ 1 page."
      **Identity check:** first line must read `MODEL: claude-fable-5` — anything else means the gate did NOT run: say so loudly, offer retry / explicit sub-billed review (not a Fable gate) / proceed unreviewed. Never continue silently. Only after a confirmed run, log: `apex.py fable --job check --outcome <decisive|confirming|wasted> --note "..."` (decisive = it found something that forced a change).
 
-4. Write `<lap_dir>/VERDICT.md` (verdict, findings, pre-filter results). Digest ≤ 15 lines. If CONCERNS/FAIL → AskUserQuestion: Fix now (→ `apex.py rework`, fix inline or re-run build, then re-check the affected must-haves) / Accept and note / Abandon lap.
+4. **Manual verification (only when must-haves need Gyula's hands):**
+   - Batch every manual step into ONE session at the end of check — never dribble tests through the lap.
+   - Every step self-contained: the exact URL or fixture is supplied, and the session finds or creates test assets itself (never "find a video that…"). Anything automatable is automated instead of handed to Gyula.
+   - A manual test recurring from a previous lap is a signal: propose automating it (Playwright etc.) before deferring or repeating it.
+   - Immediately after the session, AskUserQuestion — was it: too long / about right / could do more — and log it with actual minutes: `apex.py flag --text "[manual-test] est=<X> actual=<Y> verdict=<v>"`. Pitstop calibrates `manual_test_tolerance_minutes` from these flags.
+   - If this lap deferred checks into `.apex/UAT-DEBT.md` and they were tested now, mark them done there.
 
-5. **Debrief (on PASS or accept):**
+5. Write `<lap_dir>/VERDICT.md` (verdict, findings, pre-filter results). Digest ≤ 15 lines. If CONCERNS/FAIL → AskUserQuestion: Fix now (→ `apex.py rework`, fix inline or re-run build, then re-check the affected must-haves) / Accept and note / Abandon lap.
+
+6. **Debrief (on PASS or accept):**
    - Compound learnings into `.apex/knowledge/<subsystem>.md`: decisions made, patterns established, pitfalls hit, what the verdict caught. Terse, current-state prose — this is what makes lap 10 smarter than lap 1. Dispatch to an M3 worker (same env pattern as build, `--allowedTools "Read,Glob,Grep,Write"` scoped to `.apex/knowledge/`) when configured; do it inline otherwise.
    - `python "$HOME/.claude/apex/scripts/apex.py" stage --name check`
    - `python "$HOME/.claude/apex/scripts/apex.py" lap-end --outcome shipped` (or `abandoned`)
 
-6. **Show the lap card** from lap-end's output, played straight: this lap's minutes/reworks/Fable calls vs. route history median and best. If `personal_best` is true, say so — that's the number Gyula races against.
+7. **Show the lap card** from lap-end's output, played straight: this lap's minutes/reworks/Fable calls vs. route history median and best. If `personal_best` is true, say so — that's the number Gyula races against.
 
 </process>
 

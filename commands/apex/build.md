@@ -28,7 +28,7 @@ Execute `PLAN.md` (or the brief directly, for risk < 30 laps) with atomic commit
 
 4. **Cockpit execution** — implement the plan yourself: atomic commit per Changes item, deviations allowed when the plan is wrong about reality (note them), run Verification at the end.
 
-5. Report: Must-Haves status (✓/✗ each), commits made, deviations. Failures you couldn't fix stay visible — never round up to done.
+5. Report: Must-Haves status (✓/✗ each), commits made, deviations. Failures you couldn't fix stay visible — never round up to done. Gyula's hands-on testing belongs to check's single batched manual session — don't ask him to manually verify mid-build unless the build cannot proceed without it.
 
 6. `python "$HOME/.claude/apex/scripts/apex.py" stage --name build`
 

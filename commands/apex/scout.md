@@ -11,18 +11,18 @@ Dispatch cheap context-gathering to the M3 crew; produce `<lap_dir>/SCOUT.md`; d
 
 1. `python "$HOME/.claude/apex/scripts/apex.py" status` — get lap dir, route, and `m3_configured`. Read `BRIEF.md` and the route file's Scout section.
 
-2. Write the worker prompt to `<lap_dir>/scout-prompt.md`: the route's scout instructions + the brief's goal/constraints + "Write your findings as markdown to stdout. ≤ 2 pages." Include relevant `.apex/knowledge/` file contents if they exist.
+2. Write the worker prompt to `<lap_dir>/scout-prompt.md`: the route's scout instructions + the brief's goal/constraints + "Write your findings as markdown to `<lap_dir>/SCOUT.tmp` using the Write tool (also echo them to stdout as backup). ≤ 2 pages." Include relevant `.apex/knowledge/` file contents if they exist.
 
-3. **If `m3_configured` is true**, dispatch the crew (read-only tools, output captured to file):
+3. **If `m3_configured` is true**, dispatch the crew (read-only tools + Write for its output file; stdout also captured as backup):
    ```bash
    G() { python "$HOME/.claude/apex/scripts/apex.py" config --get "$1" | tr -d '"'; }
    ANTHROPIC_BASE_URL="$(G minimax_base_url)" ANTHROPIC_AUTH_TOKEN="$(G minimax_key)" \
    ANTHROPIC_API_KEY="" \
    ANTHROPIC_MODEL="$(G minimax_model)" ANTHROPIC_SMALL_FAST_MODEL="$(G minimax_model)" \
    claude -p "$(cat "<lap_dir>/scout-prompt.md")" \
-     --allowedTools "Read,Glob,Grep" > "<lap_dir>/SCOUT.tmp"
+     --allowedTools "Read,Glob,Grep,Write" > "<lap_dir>/scout-stdout.txt"
    ```
-   **Never trust exit 0.** The dispatch succeeded only when `SCOUT.tmp` exists, is non-empty, and is on-topic (real file paths for code routes) — verify all three, then rename it to `SCOUT.md`. The final artifact name is the success marker; nothing downstream reads a `.tmp`. Empty, missing, or garbage output → one retry with a sharpened prompt; second failure → step 4 fallback plus `apex.py flag --text "M3 scout dispatch failed twice: <symptom>"`.
+   **Never trust exit 0.** The dispatch succeeded only when `SCOUT.tmp` exists, is non-empty, and is on-topic (real file paths for code routes) — verify all three, then rename it to `SCOUT.md`. If the crew skipped the Write but `scout-stdout.txt` holds good findings, promote that to `SCOUT.tmp` first (copy the file — never re-type content). The final artifact name is the success marker; nothing downstream reads a `.tmp`. Empty, missing, or garbage output → one retry with a sharpened prompt; second failure → step 4 fallback plus `apex.py flag --text "M3 scout dispatch failed twice: <symptom>"`.
 
 4. **If M3 is not configured or dispatch failed twice**: run the same prompt via an Explore subagent (search breadth: medium), save its report as `SCOUT.md`, and log `apex.py flag --text "scout ran on Claude sub: <reason>"`.
 

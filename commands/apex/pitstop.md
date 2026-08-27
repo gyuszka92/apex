@@ -11,7 +11,7 @@ The dedicated workflow-evolution session. Gyula never mixes this with project wo
 
 1. Guard: `python "$HOME/.claude/apex/scripts/apex.py" status` — if a lap is active in this directory, warn that pit stops belong outside project work; offer to continue anyway.
 
-2. Read the evidence: `~/.claude/apex/telemetry/flags.md`, `laps.jsonl`, `ledger.jsonl`, and `~/.claude/apex/CHANGELOG.md`.
+2. Read the evidence: `~/.claude/apex/telemetry/flags.md`, `laps.jsonl`, `ledger.jsonl`, and `~/.claude/apex/CHANGELOG.md`. If `[manual-test]` flags are present, calibrate `manual_test_tolerance_minutes` in `~/.claude/apex/config.json` from their verdicts (too-long → lower toward the actual minutes; could-do-more → raise) — this is routine tuning, not one of the session's 3 changes.
 
 3. **Check previous changes first:** for each prior changelog entry with an unresolved "how we'll know" metric, report whether the metric moved. A change that didn't work → propose reverting it (a revert counts as one of this session's changes).
 

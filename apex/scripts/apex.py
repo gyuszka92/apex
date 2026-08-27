@@ -92,10 +92,14 @@ def slugify(title):
     return slug[:40] or "lap"
 
 
-def minutes_between(start, end):
-    s = datetime.fromisoformat(start)
-    e = datetime.fromisoformat(end)
-    return round((e - s).total_seconds() / 60, 1)
+def active_minutes(lap, ended, cap=30):
+    # Active time, not wall clock: gaps between checkpoints are capped so an
+    # overnight or multi-day pause doesn't make lap cards incomparable.
+    times = sorted(datetime.fromisoformat(t)
+                   for t in [lap["started"], *lap["stages"].values(), ended])
+    total = sum(min((b - a).total_seconds() / 60, cap)
+                for a, b in zip(times, times[1:]))
+    return round(total, 1)
 
 
 def cmd_lap_start(args):
@@ -155,7 +159,7 @@ def cmd_lap_end(args):
         "title": lap["title"],
         "route": lap["route"],
         "risk": lap["risk"],
-        "minutes": minutes_between(lap["started"], ended),
+        "minutes": active_minutes(lap, ended),
         "stages": list(lap["stages"]),
         "reworks": lap["reworks"],
         "fable_calls": len(fable_calls),
