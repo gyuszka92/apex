@@ -12,6 +12,7 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
 1. `python "$HOME/.claude/apex/scripts/apex.py" status` — lap dir, risk, thresholds. Read `BRIEF.md`, `PLAN.md` (if any), and the route file's Check section. Diff = `git diff <git_base from lap.json>..HEAD` for code routes; the deliverable file for content.
 
 2. **Pre-filter (free):** run tests/lint/build for code routes. Failures here get fixed before any AI review burns tokens on them (`apex.py rework` + back to build if substantial).
+   **Find the project's own verification command before improvising one** — `CLAUDE.md`, then `README.md`, then `.apex/knowledge/`. If one exists and the diff touches what it covers, running it is not optional, and VERDICT.md states the command and its result. If none exists, or the diff falls in a gap the command explicitly does not cover, **say that in the verdict** — an unverifiable must-have is a finding, not a pass. Never build a test suite here to fill the gap; note it and let a future FRAME pick it up.
 
 3. **Verdict, by risk:**
    - **< 30:** pre-filter results ARE the verdict.
