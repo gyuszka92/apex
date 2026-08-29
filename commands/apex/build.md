@@ -28,7 +28,11 @@ Execute `PLAN.md` (or the brief directly, for risk < 30 laps) with atomic commit
 
 4. **Cockpit execution** — implement the plan yourself: atomic commit per Changes item, deviations allowed when the plan is wrong about reality (note them), run Verification at the end.
 
-5. Report: Must-Haves status (✓/✗ each), commits made, deviations. Failures you couldn't fix stay visible — never round up to done. Gyula's hands-on testing belongs to check's single batched manual session — don't ask him to manually verify mid-build unless the build cannot proceed without it.
+5. Report: Must-Haves status (✓/✗ each), commits made, deviations. Failures you couldn't fix stay visible — never round up to done.
+
+   **Mark the backlog as you go:** any `.apex/backlog.md` item this build completed becomes `- [~] built (lap <id>)` — not `[x]`. Built means the code exists; done means check verified it. Untested work must never look finished.
+
+   Gyula's hands-on testing belongs to check's single batched manual session — don't ask him to manually verify mid-build unless the build cannot proceed without it. When it does, the same rules apply: clicks and on-screen outcomes only (state inspection is a probe or a console print), timestamp the session at its start, and log `apex.py flag --text "[manual-test] est=<X> actual=<Y> verdict=<v>"` right then — whichever stage runs the session logs it, never retroactively at check.
 
 6. `python "$HOME/.claude/apex/scripts/apex.py" stage --name build`
 

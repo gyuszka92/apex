@@ -22,12 +22,15 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
 
 4. **Manual verification (only when must-haves need Gyula's hands):**
    - Batch every manual step into ONE session at the end of check — never dribble tests through the lap.
-   - Every step self-contained: the exact URL or fixture is supplied, and the session finds or creates test assets itself (never "find a video that…"). Anything automatable is automated instead of handed to Gyula.
+   - **A manual step is UI clicks and outcomes visible on screen. Nothing else.** Inspecting a request payload, a log, storage, or any internal state is machine work: write a probe script or a Playwright assertion, or print the value to the console for Gyula to copy. Never send him into the Network tab or devtools.
+   - Every step self-contained: the exact URL or fixture is supplied, and the session finds or creates test assets itself (never "find a video that…").
    - A manual test recurring from a previous lap is a signal: propose automating it (Playwright etc.) before deferring or repeating it.
-   - Immediately after the session, AskUserQuestion — was it: too long / about right / could do more — and log it with actual minutes: `apex.py flag --text "[manual-test] est=<X> actual=<Y> verdict=<v>"`. Pitstop calibrates `manual_test_tolerance_minutes` from these flags.
+   - **Timestamp the session at its start** (`date -Iseconds`) and derive `actual` from it — never ask Gyula to recall the minutes afterwards. Immediately after the session, AskUserQuestion — was it: too long / about right / could do more — and log it: `apex.py flag --text "[manual-test] est=<X> actual=<Y> verdict=<v>"`. Pitstop calibrates `manual_test_tolerance_minutes` from these flags.
    - If this lap deferred checks into `.apex/UAT-DEBT.md` and they were tested now, mark them done there.
 
 5. Write `<lap_dir>/VERDICT.md` (verdict, findings, pre-filter results). Digest ≤ 15 lines. If CONCERNS/FAIL → AskUserQuestion: Fix now (→ `apex.py rework`, fix inline or re-run build, then re-check the affected must-haves) / Accept and note / Abandon lap.
+
+   **Reconcile `.apex/backlog.md` before closing** (create it if absent): every finding accepted-unfixed is appended as an open item `- [ ]`; every item build marked `[~] built` whose must-haves verified this lap becomes `- [x]` with the lap id. Items still `[~]` at lap end stay `[~]` — built is not done, and the next frame sees the difference.
 
 6. **Debrief (on PASS or accept):**
    - Compound learnings into `.apex/knowledge/<subsystem>.md`: decisions made, patterns established, pitfalls hit, what the verdict caught. Terse, current-state prose — this is what makes lap 10 smarter than lap 1. Dispatch to an M3 worker (same env pattern as build, `--allowedTools "Read,Glob,Grep,Write"` scoped to `.apex/knowledge/`) when configured; do it inline otherwise.
