@@ -14,32 +14,40 @@ Open a new lap: capture intent, choose route and risk, write BRIEF.md, hand off 
 
 2. If `$ARGUMENTS` is empty, ask what we're working on. From the description, tentatively pick a route (`swe-brownfield` | `swe-greenfield` | `content` | `debug`) and read its file in `~/.claude/apex/routes/`.
 
-3. Check `.apex/UAT-DEBT.md` — if it holds ≥ 3 pending deferred checks, propose making this lap (or the next) a **UAT sweep**: one short lap that is only the batched manual session, everything pre-prepared.
+3. **Presence** — `local` (at the computer) or `remote` (driving from the phone). Status reports `last_presence`; offer that as the pre-selected first option in the batched question below, so a normal lap is one confirming tap. Presence is fixed for the whole lap.
+
+   `remote` means the manual-test budget is **0** — no browser, no device, no app under his hands. It does not mean less ambitious work; it means the lap's done-checkboxes must be machine-verifiable, or their verification is explicitly deferred.
+
+   Read the project's declared `manual_surface` (in `.apex/knowledge/` or `.apex/project.md`) — one line saying what verifying this project actually takes, e.g. *"browser extension, must be side-loaded in Chrome on the desktop"*. If the project has none and this lap touches anything hands-on, ask for it once and write it there; every later lap reads it instead of re-deriving it.
+
+4. Check `.apex/UAT-DEBT.md` — if it holds ≥ 3 pending deferred checks, propose making this lap (or the next) a **UAT sweep**: one short lap that is only the batched manual session, everything pre-prepared. Only when presence is `local` — a sweep is by definition hands-on work.
 
    Read `.apex/backlog.md` too when it exists: `- [ ]` open, `- [~]` built but unverified, `- [x]` done. Items sitting at `[~]` are shipped code nobody has confirmed — name them when scoping, and prefer verifying them over stacking new work on top.
 
-   Ask ONLY the questions whose answers change the plan — max 4, via AskUserQuestion, batched. Typical: definition of done, scope boundary, hard constraints. Skip anything already clear from the description or `.apex/knowledge/`. Never interrogate for completeness.
+   Ask ONLY the questions whose answers change the plan — max 4, via AskUserQuestion, batched. Presence is always the first of them; the rest are typically definition of done, scope boundary, hard constraints. Skip anything already clear from the description or `.apex/knowledge/`. Never interrogate for completeness.
 
-4. Score risk 0–100 using the doctrine rubric (reversibility + blast radius + verifiability gap + familiarity gap).
+   When presence is `remote`, scope toward what can be finished: prefer work whose done-checkboxes a test, build, or probe can settle, and say plainly when a candidate item can't be closed from the phone.
 
-5. Start the lap:
+5. Score risk 0–100 using the doctrine rubric (reversibility + blast radius + verifiability gap + familiarity gap). Presence never moves the risk score — the verifiability gap asks whether anything *can* prove the work right, not where Gyula is sitting.
+
+6. Start the lap:
    ```bash
-   python "$HOME/.claude/apex/scripts/apex.py" lap-start --title "<short title>" --route <route> --risk <NN>
+   python "$HOME/.claude/apex/scripts/apex.py" lap-start --title "<short title>" --route <route> --risk <NN> --presence <local|remote>
    ```
 
-6. Write `<lap_dir>/BRIEF.md`:
+7. Write `<lap_dir>/BRIEF.md`:
    - **Goal** — one paragraph, outcome-framed (what will be TRUE when done)
    - **Definition of done** — checkboxes, each independently verifiable
    - **Constraints** — tech, tone, budget, whatever binds
    - **Out of scope** — explicit, prevents drift
-   - **Route plan** — route, risk, which stages run (from route file + doctrine thresholds), which engine runs each
+   - **Route plan** — route, risk, presence, which stages run (from route file + doctrine thresholds), which engine runs each
    - **Manual test load** — estimated minutes of Gyula-hands-on verification and which done-checkboxes need it (0 if fully machine-verifiable). Count clicks and on-screen outcomes only; anything requiring a payload, log, or internal state to be read is machine work and belongs in the estimate as zero.
 
-7. If the manual-test estimate exceeds `manual_test_tolerance_minutes` (from status config), the digest must say so and the approval question offers ways down: **defer features** to a later lap, **defer the human verification** — those checkboxes ship machine-verified this lap and the deferred manual checks are appended to `.apex/UAT-DEBT.md` (one line each: lap id, what to test, exact URL/fixture) — or **accept the long session** knowingly.
+8. Compare the estimate against the lap's budget: `manual_test_tolerance_minutes` (from status config) when `local`, **0** when `remote`. Over budget, the digest must say so and the approval question offers ways down: **defer features** to a later lap, or **defer the human verification** — those checkboxes ship machine-verified this lap and the deferred manual checks are appended to `.apex/UAT-DEBT.md` (one line each: lap id, what to test, exact URL/fixture). A third option, **accept the long session** knowingly, exists only when `local`; over budget on a remote lap there is no session to accept.
 
-8. Show a digest (≤ 10 lines): goal in one line, definition of done, route/risk, stage plan with engines, manual-test estimate — then AskUserQuestion: Proceed / Adjust. If he asks to expand anything, show it and run `apex.py flag --text "digest expanded: brief"`.
+9. Show a digest (≤ 10 lines): goal in one line, definition of done, route/risk/presence, stage plan with engines, manual-test estimate — then AskUserQuestion: Proceed / Adjust. If he asks to expand anything, show it and run `apex.py flag --text "digest expanded: brief"`.
 
-9. On approval: `python "$HOME/.claude/apex/scripts/apex.py" stage --name frame`
+10. On approval: `python "$HOME/.claude/apex/scripts/apex.py" stage --name frame`
 
 </process>
 

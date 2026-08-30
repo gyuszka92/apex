@@ -49,6 +49,14 @@ python ~/.claude/apex/scripts/apex.py fable --job <job> --outcome <tag> --note "
 
 This ledger is how Gyula learns which Fable calls are worth paying for. Never skip it, never flatter it.
 
+## Presence
+
+Every lap records where Gyula is: **`local`** (at the computer) or **`remote`** (driving from the phone). Frame asks once, defaulting to the previous lap's answer; it never changes mid-lap.
+
+Presence sets the manual-test budget — `manual_test_tolerance_minutes` when local, **0** when remote — and nothing else. It is not a risk input: the verifiability gap asks whether anything *can* prove the work right, not where he is sitting. Remote laps therefore scope toward machine-verifiable done-checkboxes, and any hands-on check they'd need is deferred into `.apex/UAT-DEBT.md` rather than performed. Debt accumulated this way is what later triggers a local UAT-sweep lap.
+
+What a project takes to verify by hand belongs to the project, not the lap: each declares a one-line `manual_surface` in `.apex/knowledge/` (e.g. *browser extension, must be side-loaded in Chrome on the desktop*) so frame reads the constraint instead of re-deriving it.
+
 ## Digest rule — nothing raw crosses the cockpit glass
 
 Gyula never reviews a raw plan, diff, scout report, or verdict. Every artifact shown to him is a digest of at most `digest_max_lines` (default 15) with explicit decision points as AskUserQuestion options. He can always ask to expand — expansion requests are telemetry (they mean the digest failed).

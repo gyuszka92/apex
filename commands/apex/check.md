@@ -21,6 +21,7 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
      **Identity check:** first line must read `MODEL: claude-fable-5` — anything else means the gate did NOT run: say so loudly, offer retry / explicit sub-billed review (not a Fable gate) / proceed unreviewed. Never continue silently. Only after a confirmed run, log: `apex.py fable --job check --outcome <decisive|confirming|wasted> --note "..."` (decisive = it found something that forced a change).
 
 4. **Manual verification (only when must-haves need Gyula's hands):**
+   - **When the lap's `presence` is `remote`, no manual session happens.** Every hands-on must-have goes straight to `.apex/UAT-DEBT.md` (lap id, what to test, exact URL/fixture), and the verdict states it in its own line — "PASS, machine-verified; N checks pending hands-on". Never let a remote lap read as fully verified.
    - Batch every manual step into ONE session at the end of check — never dribble tests through the lap.
    - **A manual step is UI clicks and outcomes visible on screen. Nothing else.** Inspecting a request payload, a log, storage, or any internal state is machine work: write a probe script or a Playwright assertion, or print the value to the console for Gyula to copy. Never send him into the Network tab or devtools.
    - Every step self-contained: the exact URL or fixture is supplied, and the session finds or creates test assets itself (never "find a video that…").

@@ -116,6 +116,7 @@ def cmd_lap_start(args):
         "title": args.title,
         "route": args.route,
         "risk": args.risk,
+        "presence": args.presence,
         "project": project_name(),
         "started": now_iso(),
         "git_base": git_head(),
@@ -159,6 +160,7 @@ def cmd_lap_end(args):
         "title": lap["title"],
         "route": lap["route"],
         "risk": lap["risk"],
+        "presence": lap.get("presence", "local"),
         "minutes": active_minutes(lap, ended),
         "stages": list(lap["stages"]),
         "reworks": lap["reworks"],
@@ -248,8 +250,12 @@ def cmd_status(args):
     lap, _ = current_lap()
     cfg = config()
     flags = FLAGS_PATH.read_text(encoding="utf-8").strip().splitlines() if FLAGS_PATH.exists() else []
+    # Presence is about where Gyula is, not which project he's in — carry the last lap's answer
+    # forward globally as the default so frame only ever needs a confirmation tap.
+    prior = [r.get("presence") for r in read_jsonl(LAPS_LOG) if r.get("presence")]
     print(json.dumps({
         "active_lap": lap,
+        "last_presence": prior[-1] if prior else "local",
         "unprocessed_flags": len(flags),
         "m3_configured": bool(cfg["minimax_key"]),
         "config": {k: v for k, v in cfg.items() if k != "minimax_key"},
@@ -277,6 +283,7 @@ def main():
     p.add_argument("--title", required=True)
     p.add_argument("--route", required=True)
     p.add_argument("--risk", type=int, required=True)
+    p.add_argument("--presence", choices=["local", "remote"], default="local")
     p.set_defaults(fn=cmd_lap_start)
 
     p = sub.add_parser("stage")
