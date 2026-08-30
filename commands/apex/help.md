@@ -26,4 +26,4 @@ cockpit    crew     cockpit   crew/     Fable when risky —
 
 Stages are risk-gated, not mandatory: risk < 30 skips PLAN, < 30 gets tests-only CHECK, ≥ 60 brings in Fable. Routes: swe-brownfield, swe-greenfield, content, debug (`~/.claude/apex/routes/`).
 
-One-time setup: `python "$HOME/.claude/apex/scripts/apex.py" config --set minimax_key=<openrouter-key>` (MiniMax M3 is served through OpenRouter, key starts with `sk-or-`) — until then, crew work falls back to the Claude sub and auto-flags itself.
+One-time setup: `python "$HOME/.claude/apex/scripts/apex.py" config --set minimax_key=<minimax-subscription-key>` (the Token Plan key from platform.minimax.io, starts with `sk-cp-`) — until then, crew work falls back to the Claude sub and auto-flags itself.

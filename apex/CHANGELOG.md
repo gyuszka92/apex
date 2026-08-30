@@ -29,3 +29,10 @@ Pit-stop analysis ran on an `apex-fable-gate` agent that returned no `MODEL:` id
 Still deferred: BUILD mechanism-deviation must re-derive the old mechanism's guarantees (deferred **three times** — auto-promotes at PS#4 if it survives again); away-from-keyboard support (phone testing, early API-key capture at frame).
 
 Watch, not yet a change: `reworks: 1` on 5 of the last 6 laps with no accompanying friction flags — either healthy check-loop usage or an unflagged pattern. Ask at PS#4 whether reworks feel routine or painful.
+
+## PS-3 addendum — 2026-08-30 (out-of-band, applied between pit stops)
+
+- PS-10: Crew moved from OpenRouter back to the MiniMax Token Plan subscription — `minimax_base_url` = `https://api.minimax.io/anthropic`, `minimax_model` = `MiniMax-M3[1m]`, key `sk-cp-…`; apex.py DEFAULT_CONFIG and help.md's setup line updated to match. One key now serves both APEX and BAF (MiniMax allows only one) | files: apex/config.json, apex/scripts/apex.py, commands/apex/help.md, BAF .env | expected: no mid-lap 403s from an exhausted $3 credit ceiling; scout cost stops being a per-lap consideration | verify-by: zero key-limit flags; no scout falls back to the Claude sub for billing reasons | status: open
+- PS-11: Scout prompt scoped for fewer round-trips — seed the entry-point files/symbols, ask the specific questions the plan needs rather than a survey, write SCOUT.tmp on the first pass and refine in place, hard 200-line budget with an over-budget flag at promotion | file: commands/apex/scout.md | expected: fewer exploration turns per scout and a scout short enough to actually read; partial results survive a truncated run | verify-by: SCOUT.md sizes at or under 200 lines (laps 008/009 were 18KB and 22KB, roughly 4–8 pages); `scout over budget` flags trend to zero | status: open
+
+Note: `--max-turns` is not available in this Claude Code build (only `--max-budget-usd`, which cannot price an unrecognized model), so the turn ceiling considered for PS-11 was dropped in favour of prompt-side scoping.

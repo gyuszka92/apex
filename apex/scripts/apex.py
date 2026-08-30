@@ -25,8 +25,8 @@ POINTER_PATH = PROJECT_DIR / "current-lap.json"
 
 DEFAULT_CONFIG = {
     "minimax_key": "",
-    "minimax_base_url": "https://openrouter.ai/api",
-    "minimax_model": "minimax/minimax-m3",
+    "minimax_base_url": "https://api.minimax.io/anthropic",
+    "minimax_model": "MiniMax-M3[1m]",
     "fable_audit_threshold": 60,
     "fable_check_threshold": 60,
     "digest_max_lines": 15,
