@@ -20,9 +20,9 @@ Open a new lap: capture intent, choose route and risk, write BRIEF.md, hand off 
 
    Read the project's declared `manual_surface` (in `.apex/knowledge/` or `.apex/project.md`) — one line saying what verifying this project actually takes, e.g. *"browser extension, must be side-loaded in Chrome on the desktop"*. If the project has none and this lap touches anything hands-on, ask for it once and write it there; every later lap reads it instead of re-deriving it.
 
-4. Check `.apex/UAT-DEBT.md` — if it holds ≥ 3 pending deferred checks, propose making this lap (or the next) a **UAT sweep**: one short lap that is only the batched manual session, everything pre-prepared. Only when presence is `local` — a sweep is by definition hands-on work.
+4. **Count the unconfirmed work in both places**: pending entries in `.apex/UAT-DEBT.md` **plus** BUILT items in `.apex/backlog.md`. At ≥ 3 combined, propose making this lap (or the next) a **UAT sweep**: one short lap that is only the batched manual session, everything pre-prepared. Only when presence is `local` — a sweep is by definition hands-on work. Counting UAT-DEBT alone misses the larger pile: unverified work mostly accumulates in the backlog.
 
-   Read `.apex/backlog.md` too when it exists: `- [ ]` open, `- [~]` built but unverified, `- [x]` done. Items sitting at `[~]` are shipped code nobody has confirmed — name them when scoping, and prefer verifying them over stacking new work on top.
+   Read `.apex/backlog.md` when it exists. **State is a word, not a glyph** — OPEN (not built, pick these), BUILT (code landed, nothing has looked at it), VERIFIED (a machine journey drove it, a person has not), DONE (Gyula confirmed it on screen). BUILT and VERIFIED are the point of having a status at all: that is shipped code nobody has signed off. Name those items when scoping, and prefer draining them over stacking new work on top.
 
    Ask ONLY the questions whose answers change the plan — max 4, via AskUserQuestion, batched. Presence is always the first of them; the rest are typically definition of done, scope boundary, hard constraints. Skip anything already clear from the description or `.apex/knowledge/`. Never interrogate for completeness.
 

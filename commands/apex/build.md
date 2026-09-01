@@ -30,9 +30,9 @@ Execute `PLAN.md` (or the brief directly, for risk < 30 laps) with atomic commit
 
 5. Report: Must-Haves status (✓/✗ each), commits made, deviations. Failures you couldn't fix stay visible — never round up to done.
 
-   **Mark the backlog as you go:** any `.apex/backlog.md` item this build completed becomes `- [~] built (lap <id>)` — not `[x]`. Built means the code exists; done means check verified it. Untested work must never look finished.
+   **Mark the backlog as you go:** any `.apex/backlog.md` item this build completed becomes **BUILT (lap `<id>`)** — never DONE. Built means the code exists; DONE means Gyula confirmed it on screen. Untested work must never look finished.
 
-   Gyula's hands-on testing belongs to check's single batched manual session — don't ask him to manually verify mid-build unless the build cannot proceed without it. On a `remote` lap he has no hands to lend: that build is blocked, not paused — stop, say what it needs, and let frame re-scope rather than waiting. When it does happen, the same rules apply: clicks and on-screen outcomes only (state inspection is a probe or a console print), timestamp the session at its start, and log `apex.py flag --text "[manual-test] est=<X> actual=<Y> verdict=<v>"` right then — whichever stage runs the session logs it, never retroactively at check.
+   Gyula's hands-on testing belongs to check's single batched manual session — don't ask him to manually verify mid-build unless the build cannot proceed without it. On a `remote` lap he has no hands to lend: that build is blocked, not paused — stop, say what it needs, and let frame re-scope rather than waiting. When it does happen, the same rules apply: a ≤ 5-line opener before step 1 (what we're trying to learn, what he'll see including the expected warnings and retries, what pass and failure look like); clicks and on-screen outcomes only (state inspection is a probe or a console print); nothing investigated inside the session — surprises are recorded as observations and dug into after the end timestamp; timestamp at the first step and again at the last, and log `apex.py flag --text "[manual-test] est=<X> actual=<Y> verdict=<v>"` right then — whichever stage runs the session logs it, never retroactively at check.
 
 6. `python "$HOME/.claude/apex/scripts/apex.py" stage --name build`
 
