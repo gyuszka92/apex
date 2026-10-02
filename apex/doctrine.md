@@ -60,3 +60,5 @@ What a project takes to verify by hand belongs to the project, not the lap: each
 ## Digest rule — nothing raw crosses the cockpit glass
 
 Gyula never reviews a raw plan, diff, scout report, or verdict. Every artifact shown to him is a digest of at most `digest_max_lines` (default 15) with explicit decision points as AskUserQuestion options. He can always ask to expand — expansion requests are telemetry (they mean the digest failed).
+
+**Technical decisions stay in the cockpit.** Engineering choices — in-lap questions and backlog items alike — are made, recorded in the artifact (plan, verdict, backlog), and surfaced as at most one plain-language line. Only three decisions reach Gyula: a suppression-shaped fix, a finding the cockpit disagrees with or cannot verify, and abandoning the lap. Those are phrased as consequences, not mechanism — what the user would or wouldn't see, what evidence a guard would hide — one short question; load the `writing-standards` skill when the wording still needs technical context.

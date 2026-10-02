@@ -20,6 +20,8 @@ Produce `<lap_dir>/PLAN.md` — an executable prompt tight enough that the execu
    ## Verification   — exact commands/actions that prove it works
    ## Must-Haves     — checkboxes; outcome-framed, from the brief's definition of done
    ```
+   **External APIs: probe, never assume permissions.** Every endpoint family the plan relies on gets one real call, its result quoted in Context — or that probe is the first Verification command and the plan says what changes if it fails. A token's scope (guest, read-only, plan tier) is a fact to measure, not infer.
+
    Specificity test: could a competent executor with no other context start immediately? If not, tighten. Note at the top whether the plan is tight enough for the crew to execute (`Executor: crew` or `Executor: cockpit`) — a tight plan saves Claude quota.
 
 3. **If risk ≥ `fable_audit_threshold`**: spawn the gate — Agent (subagent_type: **apex-fable-gate**) with BRIEF + SCOUT + PLAN and this charge: "Audit this plan goal-backward. Find: must-haves the changes can't deliver, wrong assumptions about the codebase/approach, a materially cheaper path. Verdict + top findings only, ≤ 1 page. Do not rewrite the plan."
