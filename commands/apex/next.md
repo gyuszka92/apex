@@ -11,7 +11,7 @@ Tell Gyula exactly where he is and what to run, so the process never has to live
 
 1. `python "$HOME/.claude/apex/scripts/apex.py" status`
 
-2. **No active lap:** show unprocessed flag count and last lap outcome if any. Next Up → `/apex:frame <description>`; if flags ≥ 5, lead with `/apex:pitstop` instead.
+2. **No active lap:** show unprocessed flag count and last lap outcome if any — reading the last lap's `CLOSED.md` when present, which records a decision taken outside check. Next Up → `/apex:frame`; if flags ≥ 5, lead with `/apex:pitstop` instead. **Never suggest what the next lap should be about**, least of all finishing the last one — frame picks the topic, and offers the top of `.apex/ideas.md` first.
 
 3. **Active lap:** read its `lap.json` and route file. The route file's `Stages:` line minus `stages` already done in lap.json = what's next (respecting the brief's route plan — e.g. plan skipped for risk < 30). Show a one-line status: lap title, route, risk, stages done → stage next.
 
