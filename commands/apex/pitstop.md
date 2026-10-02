@@ -26,15 +26,16 @@ The dedicated workflow-evolution session. Gyula never mixes this with project wo
 
 6. Apply approved changes to the APEX files (`~/.claude/commands/apex/`, `~/.claude/apex/`). Append each to `~/.claude/apex/CHANGELOG.md`:
    ```
-   ## PS-<n> — <date>
-   - <change> | file: <path> | expected: <effect> | verify-by: <metric> | status: open
+   ## Pit stop #<p> — <date>
+   - CHANGE-<n>: <change> | file: <path> | expected: <effect> | verify-by: <metric> | status: open
    ```
+   `<p>` counts pit stops; `<n>` continues the one CHANGE series across all pit stops (next number after the highest in the changelog). Never label a change with the pit stop's number.
    Mark verified entries from step 3 as `status: confirmed` or `status: reverted`.
 
-7. Archive processed flags: move the contents of `flags.md` under a `## Processed <date>` heading in `flags-processed.md`, leaving `flags.md` empty.
+7. Archive processed flags: move the contents of `flags.md` under a `## Processed <date>` heading in `flags-processed.md`, each flag suffixed with `→ CHANGE-<n>` or what became of it, leaving `flags.md` empty.
 
 </process>
 
-`/apex:pitstop revert PS-<n>` — read that changelog entry, apply the inverse edit, mark `status: reverted`.
+`/apex:pitstop revert CHANGE-<n>` — read that changelog entry, apply the inverse edit, mark `status: reverted`.
 
 End with: changes applied, what to watch for during next week's laps, Next Up → back to racing (`/apex:next`).
