@@ -17,6 +17,9 @@ Produce `<lap_dir>/PLAN.md` — an executable prompt tight enough that the execu
    ## Context        — why this exists, approach chosen, key facts from scout
    ## Changes        — numbered items; each names files and describes the change
                        specifically enough to implement without questions
+   ## Gyula's inputs — anything only he can supply (keys, live accounts, real data),
+                       each scheduled before BUILD or after it, never inside it;
+                       "none" when none
    ## Verification   — exact commands/actions that prove it works
    ## Must-Haves     — checkboxes; outcome-framed, from the brief's definition of done
    ```

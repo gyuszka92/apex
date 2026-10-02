@@ -33,7 +33,7 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
    - **The session deletes every artefact it created** (test tasks, entries, records) once the look is done, and the verdict says so — kept test data pollutes his real reports.
    - **Timestamp the session at Gyula's "start" reply** (`date -Iseconds`), not when the steps are posted, and take the end timestamp at his reply to the last step — never ask Gyula to recall the minutes afterwards. Immediately after the session, AskUserQuestion — was it: too long / about right / could do more — and log it: `apex.py flag --text "[manual-test] est=<X> actual=<Y> verdict=<v>"`. Pitstop calibrates `manual_test_tolerance_minutes` from these flags.
    - If this lap deferred checks into `.apex/UAT-DEBT.md` and they were tested now, mark them done there.
-   - **Spend leftover budget draining BUILT.** If the session comes in under `manual_test_tolerance_minutes` and `.apex/backlog.md` holds BUILT or VERIFIED items reachable from the same screens, append them as extra steps and promote what passes to DONE. He is already in the app; that is the cheapest confirmation those items will ever get.
+   - **Spend leftover budget draining BUILT.** If the session comes in under `manual_test_tolerance_minutes` and `.apex/ideas.md` or `.apex/issues.md` holds BUILT or VERIFIED items reachable from the same screens, append them as extra steps and promote what passes to DONE. He is already in the app; that is the cheapest confirmation those items will ever get.
 
 5. Write `<lap_dir>/VERDICT.md` (verdict, findings, pre-filter results). Digest ≤ 15 lines.
 
@@ -41,7 +41,9 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
 
    `apex.py rework` is logged only when the work goes backwards: a must-have turned out **FALSE**, or build is **re-dispatched**. That keeps the counter meaningful — a clean lap ends at 0, and a 1 means something was actually missed upstream.
 
-   **Reconcile `.apex/backlog.md` before closing** (create it if absent). State is a word: **OPEN** → **BUILT** (code landed, nothing looked at it) → **VERIFIED** (a machine journey drove it, naming the journey) → **DONE** (Gyula confirmed it on screen). Every finding accepted-unfixed is appended OPEN; every BUILT item this lap's review drove becomes VERIFIED; only the manual session promotes anything to DONE. Items still BUILT at lap end stay BUILT — the next frame counts them.
+   **Reconcile `.apex/ideas.md` and `.apex/issues.md` before closing** — state transitions only. State is a word: **OPEN** → **BUILT** (code landed, nothing looked at it) → **VERIFIED** (a machine journey drove it, naming the journey) → **DONE** (Gyula confirmed it on screen). Every BUILT item this lap's review drove becomes VERIFIED; only the manual session promotes anything to DONE.
+
+   **Check never adds items to either list.** Findings left unfixed go under `## Candidates` in VERDICT.md, one line each in plain language; the next frame offers them and Gyula picks what enters `issues.md`.
 
 6. **Debrief (on PASS or accept):**
    - Compound learnings into `.apex/knowledge/<subsystem>.md`: decisions made, patterns established, pitfalls hit, what the verdict caught. Terse, current-state prose — this is what makes lap 10 smarter than lap 1. Dispatch to an M3 worker (same env pattern as build, `--allowedTools "Read,Glob,Grep,Write"` scoped to `.apex/knowledge/`) when configured; do it inline otherwise.

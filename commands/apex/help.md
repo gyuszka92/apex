@@ -21,6 +21,7 @@ cockpit    crew     cockpit   crew/     Fable when risky —
 | `/apex:build` | Execute: M3 crew if the plan is tight, cockpit otherwise |
 | `/apex:check` | Goal-backward verdict, debrief, lap card |
 | `/apex:flag <note>` | One-line friction capture — never breaks flow |
+| `/apex:idea <idea>` | One-line feature idea into `.apex/ideas.md` — frame offers its top item first |
 | `/apex:pitstop` | Weekly: turn flags + telemetry into ≤ 3 workflow changes |
 | `/apex:telemetry` | Season view: lap times, rework, Fable decisiveness |
 

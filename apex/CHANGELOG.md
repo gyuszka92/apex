@@ -72,3 +72,17 @@ Pit-stop gate: first spawn returned no `MODEL:` line — treated as not run, no 
 Not promoted: `apex.py rework --undo` (one mis-log so far, clickup-cli lap 003 — read its `reworks: 1` as 0); add the command only if it recurs. Kept-artefact cleanup was generalised inside CHANGE-16.
 
 For Gyula, not an APEX edit: two flags show prose before an AskUserQuestion gets condensed away, not just its last lines obscured — the premise of the "AskUserQuestion Padding" section in `~/.claude/CLAUDE.md` is off. CHANGE-16 works regardless.
+
+## Pit stop #6 — 2026-10-02
+
+Prior entries: CHANGE-16, CHANGE-17, CHANGE-18 landed earlier the same day — zero laps of evidence, all stay open. CHANGE-5, CHANGE-12, CHANGE-14 stay open (CHANGE-14 carried by CHANGE-16).
+
+The loop, verified in the lap briefs: lap 013 opens "Backlog #26" (written by lap 010's check), lap 014 opens "Backlog #29 and #30" (written by lap 013's check). Four laps (007 → 010 → 013 → 014) each picked the row the previous check had just appended, while #4 — open since lap 004, the thing Gyula wanted — was never offered.
+
+- CHANGE-19: Check never adds backlog items; the backlog is split by owner — `.apex/ideas.md` is Gyula's (feature ideas, his order, captured anytime via new `/apex:idea`, no stage writes to it), `.apex/issues.md` holds lap findings he picked; check writes unfixed findings to a `## Candidates` section of VERDICT.md and keeps only state transitions; frame offers the last verdict's candidates as one multiSelect and splits a legacy `backlog.md` on first contact | files: commands/apex/{check,frame,build,idea,help}.md, apex/doctrine.md | expected: the lists only hold what Gyula chose, and his ideas are no longer buried under lap findings | verify-by: issues.md ≤ 8 OPEN per project by pit stop #7; zero `[backlog]` flags; VERDICT.md candidate sections with visibly unpicked lines | status: open
+- CHANGE-20: Frame puts Gyula's top idea first — when the proposed topic is not the top OPEN item of ideas.md, that item is the first option and the proposal second, labelled with its origin; frame never proceeds on a follow-up of the last lap without the comparison on screen | file: commands/apex/frame.md | expected: continuing a bug chain becomes an explicit choice against his priority; a skimmed frame lands on his #1 | verify-by: next Smart-Youtube lap is ideas #4 (section-by-section timeline) or a recorded choice against it; zero `[loop]`/`[frame]` flags | status: open
+- CHANGE-21: Plan carries a `## Gyula's inputs` section (keys, live accounts, real data), each scheduled before or after build, never inside it; build writes any ask-Gyula-to-run-or-supply turn for someone who has not read the session, with every step checked against the state he is in | files: commands/apex/{plan,build}.md | expected: build no longer blocks mid-run on inputs plan could have collected; asks are self-contained and start from a reachable state | verify-by: zero `[handoff]` flags and zero blocked-mid-build `[plan]` flags; PLAN.md files on live-API laps show the section filled | status: open
+
+Lap 014 closed `abandoned` (stages frame/scout/plan, 38.2 min). Its four commits (bb0965c, acf1edc, d479021, ce0c159) stay on main; the unbuilt token-ceiling changes are moot under #4, which replaces the verdict structure they measured. No replacement items added.
+
+`manual_test_tolerance_minutes` unchanged at 15: no `[manual-test]` flags this period. Pit-stop gate answered `MODEL: claude-fable-5` first spawn; logged.

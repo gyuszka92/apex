@@ -31,9 +31,11 @@ Execute `PLAN.md` (or the brief directly, for risk < 30 laps) with atomic commit
 
 5. Report: Must-Haves status (✓/✗ each), commits made, deviations. Failures you couldn't fix stay visible — never round up to done.
 
-   **Mark the backlog as you go:** any `.apex/backlog.md` item this build completed becomes **BUILT (lap `<id>`)** — never DONE. Built means the code exists; DONE means Gyula confirmed it on screen. Untested work must never look finished.
+   **Mark the lists as you go:** any `.apex/ideas.md` or `.apex/issues.md` item this build completed becomes **BUILT (lap `<id>`)** — never DONE. Built means the code exists; DONE means Gyula confirmed it on screen. Untested work must never look finished.
 
    Gyula's hands-on testing belongs to check's single batched manual session — don't ask him to manually verify mid-build unless the build cannot proceed without it. On a `remote` lap he has no hands to lend: that build is blocked, not paused — stop, say what it needs, and let frame re-scope rather than waiting. When it does happen, the same rules apply: a ≤ 5-line opener before step 1 (what we're trying to learn, what he'll see including the expected warnings and retries, what pass and failure look like); clicks and on-screen outcomes only (state inspection is a probe or a console print); brief, URLs and steps as plain text in a turn with no AskUserQuestion, ending "reply `start` when you begin"; one step per visible outcome; nothing investigated inside the session — surprises are recorded as observations and dug into after the end timestamp; created artefacts deleted afterwards; timestamp at his "start" reply and again at his last-step reply, and log `apex.py flag --text "[manual-test] est=<X> actual=<Y> verdict=<v>"` right then — whichever stage runs the session logs it, never retroactively at check.
+
+   **Any turn asking Gyula to run a command or supply an input** (a key, real data, a reproduction) is written for someone who has not read this session: what it is for, the exact command or where the input comes from, and what to paste back. Check every step against the state he is actually in before sending it — a control that only appears after success is not a starting point.
 
 6. `python "$HOME/.claude/apex/scripts/apex.py" stage --name build`
 
