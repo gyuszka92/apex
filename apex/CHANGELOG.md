@@ -88,3 +88,7 @@ Follow-up to CHANGE-20, same session: the first `/apex:next` after the pit stop 
 Lap 014 closed `abandoned` (stages frame/scout/plan, 38.2 min). Its four commits (bb0965c, acf1edc, d479021, ce0c159) stay on main; the unbuilt token-ceiling changes are moot under #4, which replaces the verdict structure they measured. No replacement items added.
 
 `manual_test_tolerance_minutes` unchanged at 15: no `[manual-test]` flags this period. Pit-stop gate answered `MODEL: claude-fable-5` first spawn; logged.
+
+## Out-of-band — 2026-10-23
+
+Routine: `apex-fable-gate` moved from the pinned `claude-fable-5` back to the `fable` alias, so gates follow the newest Fable across major releases, and the identity check now accepts any id starting `claude-fable-`. The alias silently fell back to Sonnet before CHANGE-1; the identity check now turns that into a loud stop — if it fires, re-pin | files: agents/apex-fable-gate.md, commands/apex/{check,plan,pitstop}.md.

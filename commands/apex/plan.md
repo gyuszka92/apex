@@ -28,7 +28,7 @@ Produce `<lap_dir>/PLAN.md` — an executable prompt tight enough that the execu
    Specificity test: could a competent executor with no other context start immediately? If not, tighten. Note at the top whether the plan is tight enough for the crew to execute (`Executor: crew` or `Executor: cockpit`) — a tight plan saves Claude quota.
 
 3. **If risk ≥ `fable_audit_threshold`**: spawn the gate — Agent (subagent_type: **apex-fable-gate**) with BRIEF + SCOUT + PLAN and this charge: "Audit this plan goal-backward. Find: must-haves the changes can't deliver, wrong assumptions about the codebase/approach, a materially cheaper path. Verdict + top findings only, ≤ 1 page. Do not rewrite the plan."
-   - **Identity check:** the gate's first line must read `MODEL: claude-fable-5…` — the id has to *start* with `claude-fable-5`, so point releases pass. Anything else (or no identity line) = the audit did NOT run. Say so loudly and ask: retry the gate / proceed with an explicitly sub-billed audit (does not count as a Fable gate) / proceed unaudited. Never continue silently.
+   - **Identity check:** the gate's first line must read `MODEL: claude-fable-…` — the id has to *start* with `claude-fable-`, so any Fable release passes (the agent tracks the `fable` alias). Anything else (or no identity line) = the audit did NOT run. Say so loudly and ask: retry the gate / proceed with an explicitly sub-billed audit (does not count as a Fable gate) / proceed unaudited. Never continue silently.
    - Apply findings that are clearly right; carry disputed ones into the digest.
    - Only after a confirmed Fable run, log honestly: `apex.py fable --job plan-audit --outcome <decisive|confirming|wasted> --note "<what it found>"` (decisive = the plan changed because of it).
 

@@ -15,7 +15,7 @@ The dedicated workflow-evolution session. Gyula never mixes this with project wo
 
 3. **Check previous changes first:** for each prior changelog entry with an unresolved "how we'll know" metric, report whether the metric moved. A change that didn't work → propose reverting it (a revert counts as one of this session's changes).
 
-4. This analysis is a standing Fable job. If this session isn't already running on Fable, spawn the gate (Agent, subagent_type: **apex-fable-gate**) with the evidence: "Find the highest-leverage workflow problems. Patterns across flags, telemetry anomalies (rework spikes, duration outliers, wasted Fable calls, digest expansions). Return at most 3 proposed changes." Verify its first-line `MODEL: claude-fable-5…` identity like any Fable gate (the id must *start* with `claude-fable-5`; point releases pass). Log it: `apex.py fable --job pitstop --outcome <tag>`.
+4. This analysis is a standing Fable job. If this session isn't already running on Fable, spawn the gate (Agent, subagent_type: **apex-fable-gate**) with the evidence: "Find the highest-leverage workflow problems. Patterns across flags, telemetry anomalies (rework spikes, duration outliers, wasted Fable calls, digest expansions). Return at most 3 proposed changes." Verify its first-line `MODEL: claude-fable-…` identity like any Fable gate (the id must *start* with `claude-fable-`; any Fable release passes). Log it: `apex.py fable --job pitstop --outcome <tag>`.
 
 5. Propose **at most 3 changes**, each as a digest:
    - **Problem observed** — quoted flags / telemetry numbers
