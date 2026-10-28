@@ -13,8 +13,9 @@ Dispatch cheap context-gathering to the M3 crew; produce `<lap_dir>/SCOUT.md`; d
 
 2. Write the worker prompt to `<lap_dir>/scout-prompt.md`: the route's scout instructions + the brief's goal/constraints + relevant `.apex/knowledge/` file contents if they exist. Three things make the difference between a cheap scout and a runaway one — include all of them:
    - **Seed the entry points.** Name the files and symbols you already believe matter (from the brief, the knowledge files, a quick Grep of your own). A worker handed a starting set reads; a worker handed only a goal hunts, and hunting is what burns the quota window. Say explicitly that the list is a starting point, not a boundary.
-   - **Ask for the answer, not a survey.** State the specific questions the plan will need answered. A scout that returns everything it saw has not done the filtering that makes it useful.
-   - **Write early, refine in place.** "Write your findings to `<lap_dir>/SCOUT.tmp` with the Write tool as soon as you have a first pass, then refine that file as you learn more (also echo the final version to stdout as backup). Hard budget: **200 lines**. If you're over, cut — a scout longer than the plan it feeds is a failed scout."
+   - **Ask for the answer, not a survey.** State the specific questions the plan will need answered — at most 5. An enumerating question ("list every place that…") asks for the count, the three worst cases and the grep pattern, not the full list. A scout that returns everything it saw has not done the filtering that makes it useful.
+   - **Size the budget to the questions.** Give each question a line cap and state their sum as the lap's budget at the top of the prompt (`Budget: <N> lines`). Small laps stay small; a wide question earns its lines explicitly.
+   - **Write early, refine in place.** "Write your findings to `<lap_dir>/SCOUT.tmp` with the Write tool as soon as you have a first pass, then refine that file as you learn more (also echo the final version to stdout as backup). Hard budget: **<N> lines**. If you're over, cut — a scout longer than the plan it feeds is a failed scout."
 
 3. **If `m3_configured` is true**, dispatch the crew (read-only tools + Write for its output file; stdout also captured as backup):
    ```bash
@@ -26,7 +27,7 @@ Dispatch cheap context-gathering to the M3 crew; produce `<lap_dir>/SCOUT.md`; d
      --allowedTools "Read,Glob,Grep,Write" > "<lap_dir>/scout-stdout.txt"
    ```
    **Never trust exit 0.** The dispatch succeeded only when `SCOUT.tmp` exists, is non-empty, and is on-topic (real file paths for code routes) — verify all three, then rename it to `SCOUT.md`. If the crew skipped the Write but `scout-stdout.txt` holds good findings, promote that to `SCOUT.tmp` first (copy the file — never re-type content). The final artifact name is the success marker; nothing downstream reads a `.tmp`. Empty, missing, or garbage output → one retry with a sharpened prompt; second failure → step 4 fallback plus `apex.py flag --text "M3 scout dispatch failed twice: <symptom>"`.
-   **Check the size once it's promoted:** if `SCOUT.md` exceeds 200 lines, keep it — a long scout still beats no scout — but log `apex.py flag --text "scout over budget: <N> lines"`. Repeated overruns mean the prompt isn't scoping the question tightly enough, which is a pit-stop fix, not a lap-time one.
+   **Check the size once it's promoted:** if `SCOUT.md` exceeds the budget stated in `scout-prompt.md`, keep it — a long scout still beats no scout — but log `apex.py flag --text "scout over budget: <actual> of <budget> lines"`. Repeated overruns mean the prompt isn't scoping the question tightly enough, which is a pit-stop fix, not a lap-time one.
 
 4. **If M3 is not configured or dispatch failed twice**: run the same prompt via an Explore subagent (search breadth: medium), save its report as `SCOUT.md`, and log `apex.py flag --text "scout ran on Claude sub: <reason>"`.
 
