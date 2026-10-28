@@ -12,11 +12,12 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
 1. `python "$HOME/.claude/apex/scripts/apex.py" status` — lap dir, risk, thresholds. Read `BRIEF.md`, `PLAN.md` (if any), and the route file's Check section. Diff = `git diff <git_base from lap.json>..HEAD` for code routes; the deliverable file for content.
 
 2. **Pre-filter (free):** run tests/lint/build for code routes. Failures here get fixed before any AI review burns tokens on them — inline, which is not a rework; only going back to build is (`apex.py rework` then).
+   **Offline only.** The pre-filter runs commands that need no network and no live account. A live suite runs only when PLAN.md's Verification names it, and the digest says so before it starts — a live run leaves debris and burns rate limits.
    **Find the project's own verification command before improvising one** — `CLAUDE.md`, then `README.md`, then `.apex/knowledge/`. If one exists and the diff touches what it covers, running it is not optional, and VERDICT.md states the command and its result. If none exists, or the diff falls in a gap the command explicitly does not cover, **say that in the verdict** — an unverifiable must-have is a finding, not a pass. Never build a test suite here to fill the gap; note it and let a future FRAME pick it up.
 
 3. **Verdict, by risk:**
    - **< 30:** pre-filter results ARE the verdict.
-   - **30–59:** spawn a fresh general-purpose subagent (inherit model) with brief + must-haves + diff.
+   - **30–59:** spawn a fresh general-purpose subagent (inherit model) with brief + must-haves + diff, and the line: "Never open credential files (`~/.config`, `.env`, `*.local.json`, key fields in config files) — the diff and repo are your evidence."
    - **≥ `fable_check_threshold`:** spawn the gate — Agent (subagent_type: **apex-fable-gate**) with brief + must-haves + diff: "Goal-backward review. For each must-have: is it actually true in this code/deliverable — not marked done, TRUE? Then: defects a test suite can't catch (design, security, edge cases, wrong assumptions). Verdict PASS / CONCERNS / FAIL, findings with file:line and what-to-do, ≤ 1 page."
      **Identity check:** first line must read `MODEL: claude-fable-…` — the id has to *start* with `claude-fable-`, so any Fable release passes (the agent tracks the `fable` alias); anything else means the gate did NOT run: say so loudly, offer retry / explicit sub-billed review (not a Fable gate) / proceed unreviewed. Never continue silently. Only after a confirmed run, log: `apex.py fable --job check --outcome <decisive|confirming|wasted> --note "..."` (decisive = it found something that forced a change).
 

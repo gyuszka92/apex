@@ -37,6 +37,8 @@ Execute `PLAN.md` (or the brief directly, for risk < 30 laps) with atomic commit
 
    **Any turn asking Gyula to run a command or supply an input** (a key, real data, a reproduction) is written for someone who has not read this session: what it is for, the exact command or where the input comes from, and what to paste back. Check every step against the state he is actually in before sending it — a control that only appears after success is not a starting point.
 
+   **An `[outward]` step is its own AskUserQuestion, at the moment it runs**, naming the exact effect and recipients. A reply to any other prompt — "done", "ok", a look-confirmation — never authorizes it.
+
 6. `python "$HOME/.claude/apex/scripts/apex.py" stage --name build`
 
 </process>
