@@ -20,6 +20,8 @@ Open a new lap: capture intent, choose route and risk, write BRIEF.md, hand off 
 
    Read the project's declared `manual_surface` (in `.apex/knowledge/` or `.apex/project.md`) — one line saying what verifying this project actually takes, e.g. *"browser extension, must be side-loaded in Chrome on the desktop"*. If the project has none and this lap touches anything hands-on, ask for it once and write it there; every later lap reads it instead of re-deriving it.
 
+   **Milestone.** `.apex/project.md` carries one line `milestone: <goal in his words> | laps_left: <N>`. If it is missing, ask once for the goal he actually cares about. Every frame rewrites `laps_left` with your estimate after scoping, and says in one line why when N went up. Show the line in the digest.
+
 4. **Two lists, two owners.** `.apex/ideas.md` is Gyula's — feature ideas in his words and his order, captured with `/apex:idea`; no stage ever adds to it. `.apex/issues.md` holds what laps found, and only items he picked. A legacy `.apex/backlog.md` gets split into the two at the first frame that meets it (his ideas → ideas.md, lap findings → issues.md, the old file renamed `backlog-legacy.md`), shown in the digest.
 
    **State is a word, not a glyph**, in both files — OPEN (not built), BUILT (code landed, nothing has looked at it), VERIFIED (a machine journey drove it, a person has not), DONE (Gyula confirmed it on screen).
@@ -27,6 +29,8 @@ Open a new lap: capture intent, choose route and risk, write BRIEF.md, hand off 
    **Count the unconfirmed work**: pending entries in `.apex/UAT-DEBT.md` **plus** BUILT items in both lists. At ≥ 3 combined, propose making this lap (or the next) a **UAT sweep**: one short lap that is only the batched manual session, everything pre-prepared. Only when presence is `local` — a sweep is by definition hands-on work.
 
    **His ideas come first.** When the proposed topic is not the top OPEN item of `ideas.md`, the topic question's first option is that top item and the proposal comes second, labelled with its origin ("from lap 013's check"). Never proceed on a follow-up of the last lap without that comparison on screen — a skimmed frame must land on his #1, not on the latest bug.
+
+   **The last lap's `## Next lap` items** (previous VERDICT.md) are his decisions, already made: they go into the brief's Definition of done by default and are named in the digest. Never offer them as candidates, and never put them under Out of scope without his explicit no.
 
    **The last lap's candidates** — the `## Candidates` section of the previous VERDICT.md — go into one multiSelect question; what he picks is appended OPEN to `issues.md`, the rest stay in the verdict and die there.
 

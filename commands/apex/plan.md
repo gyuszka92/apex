@@ -19,7 +19,10 @@ Produce `<lap_dir>/PLAN.md` — an executable prompt tight enough that the execu
                        specifically enough to implement without questions
    ## Gyula's inputs — anything only he can supply (keys, live accounts, real data),
                        each scheduled before BUILD or after it, never inside it;
-                       "none" when none; any step whose effect leaves the
+                       "none" when none; a step he runs carries the literal
+                       command, its shell and whether it needs elevation,
+                       quoted from where it is defined (script header,
+                       README) — never a description of it; any step whose effect leaves the
                        machine (invite, message, publish, share, pay, remote
                        delete) is tagged [outward] with its exact effect and
                        recipients

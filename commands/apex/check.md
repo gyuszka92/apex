@@ -23,6 +23,7 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
 
 4. **Manual verification (only when must-haves need Gyula's hands):**
    - **When the lap's `presence` is `remote`, no manual session happens.** Every hands-on must-have goes straight to `.apex/UAT-DEBT.md` (lap id, what to test, exact URL/fixture), and the verdict states it in its own line — "PASS, machine-verified; N checks pending hands-on". Never let a remote lap read as fully verified.
+   - **After-BUILD inputs first:** build posted them; ask whether each was done. Re-post a missing one exactly as PLAN states it — never re-derive the command.
    - Batch every manual step into ONE session at the end of check — never dribble tests through the lap.
    - **A manual step is UI clicks and outcomes visible on screen. Nothing else.** Inspecting a request payload, a log, storage, or any internal state is machine work: write a probe script or a Playwright assertion, or print the value to the console for Gyula to copy. Never send him into the Network tab or devtools.
    - Every step self-contained: the exact URL or fixture is supplied, and the session finds or creates test assets itself (never "find a video that…").
@@ -46,12 +47,14 @@ Answer goal-backward: is the brief's promised outcome actually true? Produce VER
 
    **Check never adds items to either list.** Findings left unfixed go under `## Candidates` in VERDICT.md, one line each in plain language; the next frame offers them and Gyula picks what enters `issues.md`.
 
+   **Anything Gyula assigns to the next lap** during check ("leave it for lap 4", "next time") goes under `## Next lap` in VERDICT.md, in his words — never only under Candidates. The next frame puts it in scope by default.
+
 6. **Debrief (on PASS or accept):**
    - Compound learnings into `.apex/knowledge/<subsystem>.md`: decisions made, patterns established, pitfalls hit, what the verdict caught. Terse, current-state prose — this is what makes lap 10 smarter than lap 1. Dispatch to an M3 worker (same env pattern as build, `--allowedTools "Read,Glob,Grep,Write"` scoped to `.apex/knowledge/`) when configured; do it inline otherwise.
    - `python "$HOME/.claude/apex/scripts/apex.py" stage --name check`
    - `python "$HOME/.claude/apex/scripts/apex.py" lap-end --outcome shipped` (or `abandoned`)
 
-7. **Show the lap card** from lap-end's output, played straight: this lap's minutes/reworks/Fable calls vs. route history median and best. If `personal_best` is true, say so — that's the number Gyula races against.
+7. **Show the lap card** from lap-end's output, played straight: this lap's minutes/reworks/Fable calls vs. route history median and best. If `personal_best` is true, say so — that's the number Gyula races against. Close the card with the project's `milestone:` line from `.apex/project.md`, when present.
 
 </process>
 

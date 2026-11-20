@@ -39,6 +39,8 @@ Execute `PLAN.md` (or the brief directly, for risk < 30 laps) with atomic commit
 
    **An `[outward]` step is its own AskUserQuestion, at the moment it runs**, naming the exact effect and recipients. A reply to any other prompt — "done", "ok", a look-confirmation — never authorizes it.
 
+   **End by posting the after-BUILD inputs.** Every PLAN `## Gyula's inputs` item scheduled after BUILD goes verbatim, as plain text above the Next Up block — command, shell, elevation, what it unblocks — so he runs it in this sitting while the code is fresh. It does not block the stage; check asks whether it was done. Above it, the project's `milestone:` line from `.apex/project.md`, when present.
+
 6. `python "$HOME/.claude/apex/scripts/apex.py" stage --name build`
 
 </process>
