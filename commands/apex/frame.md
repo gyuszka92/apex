@@ -51,7 +51,7 @@ Open a new lap: capture intent, choose route and risk, write BRIEF.md, hand off 
    - **Constraints** — tech, tone, budget, whatever binds
    - **Out of scope** — explicit, prevents drift
    - **Route plan** — route, risk, presence, which stages run (from route file + doctrine thresholds), which engine runs each
-   - **Manual test load** — estimated minutes of Gyula-hands-on verification and which done-checkboxes need it (0 if fully machine-verifiable). Count clicks and on-screen outcomes only; anything requiring a payload, log, or internal state to be read is machine work and belongs in the estimate as zero.
+   - **Manual test load** — estimated minutes of Gyula-hands-on verification and which done-checkboxes need it (0 if fully machine-verifiable). Count clicks and on-screen outcomes only; anything requiring a payload, log, or internal state to be read is machine work and belongs in the estimate as zero. Retyping values already on the machine (sessions, settings, paths) is not a manual step either: it becomes a script in the plan, and the estimate counts only running it.
 
 8. Compare the estimate against the lap's budget: `manual_test_tolerance_minutes` (from status config) when `local`, **0** when `remote`. Over budget, the digest must say so and the approval question offers ways down: **defer features** to a later lap, or **defer the human verification** — those checkboxes ship machine-verified this lap and the deferred manual checks are appended to `.apex/UAT-DEBT.md` (one line each: lap id, what to test, exact URL/fixture). A third option, **accept the long session** knowingly, exists only when `local`; over budget on a remote lap there is no session to accept.
 

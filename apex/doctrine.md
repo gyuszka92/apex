@@ -61,4 +61,8 @@ What a project takes to verify by hand belongs to the project, not the lap: each
 
 Gyula never reviews a raw plan, diff, scout report, or verdict. Every artifact shown to him is a digest of at most `digest_max_lines` (default 15) with explicit decision points as AskUserQuestion options. He can always ask to expand — expansion requests are telemetry (they mean the digest failed).
 
+**He reads the terminal, never the lap files.** BRIEF, SCOUT, PLAN and VERDICT exist for the agent across sessions; never point him at one. When something too long for the terminal truly needs him, write a separate file for a human reader and say why to open it.
+
+**An instruction he must act on gets its own turn, before the trigger.** Before running anything he must answer a specific way (a PIN dialog to deny, a prompt to answer, a window to close), post that one instruction alone, ending "reply `ready`", and run the trigger only after his `ready`. Never bury it in a report, and never repeat it after the trigger has fired.
+
 **Technical decisions stay in the cockpit.** Engineering choices — in-lap questions and issues alike — are made, recorded in the artifact (plan, verdict, issues), and surfaced as at most one plain-language line. Only four decisions reach Gyula: a suppression-shaped fix, a finding the cockpit disagrees with or cannot verify, abandoning the lap, and any `[outward]` step (its effect leaves the machine — confirmed on its own when it runs). Those are phrased as consequences, not mechanism — what the user would or wouldn't see, what evidence a guard would hide — one short question; load the `writing-standards` skill when the wording still needs technical context.
