@@ -45,9 +45,9 @@ Produce `<lap_dir>/PLAN.md` — an executable prompt tight enough that the execu
    - Apply findings that are clearly right; carry disputed ones into the digest.
    - Only after a confirmed Fable run, log honestly: `apex.py fable --job plan-audit --outcome <decisive|confirming|wasted> --note "<what it found>"` (decisive = the plan changed because of it).
 
-4. **Render the digest as visible text in your message, then ask.** An approval question must never reference an artifact the user hasn't just been shown — "approve the plan" with no digest above it is a workflow violation. Digest ≤ 15 lines: what gets built (per Changes item, one line each), executor choice, audit verdict if any. Never point him at the plan file (doctrine.md). Then AskUserQuestion: Approve / Adjust. Expansion request → show full plan + `apex.py flag --text "digest expanded: plan"`.
+4. **No plan approval question.** The plan is a technical artifact, and technical decisions stay in the cockpit (doctrine.md). Gyula is never asked to approve or adjust a plan. Post at most 5 plain-language lines: what will change on his machine and servers, what he will have to do and roughly how long it takes. No file names, no change numbers. Never point him at the plan file. Ask him something only for one of the doctrine's four decisions (a suppression-shaped fix, a finding the cockpit disagrees with or cannot verify, abandoning the lap, an `[outward]` step). Ask it as one consequence-framed question, and leave the answer box out of the message that explains it. `[outward]` steps are confirmed when they run, not at plan time.
 
-5. On approval: `python "$HOME/.claude/apex/scripts/apex.py" stage --name plan`
+5. Once the plan is final (audit findings applied): `python "$HOME/.claude/apex/scripts/apex.py" stage --name plan`
 
 </process>
 
