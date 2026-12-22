@@ -1,6 +1,6 @@
 # Apex
 
-Apex is the workflow I use to build software with coding agents in Claude Code. Every piece of work is a **lap** with a 0–100 risk score, and the score decides how much planning and review the lap gets. Every few weeks a **pit stop** turns the friction I logged and the lap telemetry into at most three changes to Apex itself, each with a metric that says at the next pit stop whether it worked.
+Apex is the workflow I built for my own side projects with coding agents in Claude Code, mostly ones on a stack I didn't know well. There I needed a process that keeps the code maintainable while the agents write most of it. Every piece of work is a **lap** with a 0–100 risk score, and the score decides how much planning and review the lap gets. Every few weeks a **pit stop** turns the friction I logged and the lap telemetry into at most three changes to Apex itself, each with a metric that says at the next pit stop whether it worked.
 
 The repository holds the commands, the doctrine, the telemetry script, and the [changelog](apex/CHANGELOG.md) of nine pit stops between August and November 2026. The changelog is the most useful file to read: it shows which changes held up, which failed, and what replaced them.
 
