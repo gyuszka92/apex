@@ -1,0 +1,6 @@
+{
+  "minimax_key": "",
+  "minimax_base_url": "https://api.minimax.io/anthropic",
+  "minimax_model": "MiniMax-M3[1m]",
+  "manual_test_tolerance_minutes": 15
+}
