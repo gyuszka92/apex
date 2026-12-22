@@ -65,3 +65,7 @@ cp apex/config.example.json ~/.claude/apex/config.json
 ```
 
 Set a MiniMax key for the crew with `python ~/.claude/apex/scripts/apex.py config --set minimax_key=<key>`; without one, crew work runs on the Claude subscription and logs a flag. Then run `/apex:help` in any project, and `/apex:frame <what to build>` to start a lap. Project state lives in `.apex/` inside each project; telemetry collects in `~/.claude/apex/telemetry/`.
+
+## Influences
+
+Apex started from two Claude Code workflow systems I used as references: [GSD](https://github.com/gsd-build/get-shit-done) by Lex Christopherson, for the stage commands, goal-backward checks and atomic commits, and Roland Tolnay's [Mindsystem](https://github.com/rolandtolnay/mindsystem), for the 0–100 plan risk score, per-subsystem knowledge files, batched manual testing with inline fixes, and plans written as prompts. The engine split, the Fable gate and the pit-stop loop are my own.
